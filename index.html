@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser DJ Controller Stereo with Smooth Crossfader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>DJ Controller Stereo</h1>
+
+  <div class="decks-container">
+    <!-- LEFT DECK -->
+    <div class="deck">
+      <div class="vinyl" id="leftVinyl"><div class="arm" id="leftArm"></div></div>
+      <h2>Left Deck</h2>
+      <div class="control-buttons">
+        <button id="toggleLeft">Play/Stop Left</button>
+        <button id="leftBack">Back</button>
+        <button id="leftHeadphone">🎧 Monitor</button>
+      </div>
+      <div class="nudge-buttons">
+        <button id="leftNudgeBack">Nudge -</button>
+        <button id="leftNudgeForward">Nudge +</button>
+      </div>
+      <div class="timer" id="leftTimer">0:00</div>
+      <audio id="leftAudio" src="track1.mp3" ></audio>
+      <div id="tasks">
+        <div class="task" data-start="0" data-end="79">0:00 → Start left deck playing</div>
+        <div class="task" data-start="79" data-end="96">1:19 → Hover over other track</div>
+        <div class="task" data-start="96" data-end="100">1:36 → Press play on the right deck</div>
+        <div class="task" data-start="100" data-end="122">1:40 → Get the music into time using the nudge buttons on the right time</div>
+        <div class="task" data-start="122" data-end="140">2:02 → Start to move the crossfader in the middle</div>
+        <div class="task" data-start="140" data-end="9999">2:23 → Start to move the crossfader to the right intime with the music</div>
+      </div>
+    </div>
+
+    <!-- RIGHT DECK -->
+    <div class="deck">
+      <div class="vinyl" id="rightVinyl"><div class="arm" id="rightArm"></div></div>
+      <h2>Right Deck</h2>
+      <div class="control-buttons">
+        <button id="toggleRight">Play/Stop Right</button>
+        <button id="rightBack">Back</button>
+        <button id="rightHeadphone">🎧 Monitor</button>
+      </div>
+      <div class="nudge-buttons">
+        <button id="rightNudgeBack">Nudge -</button>
+        <button id="rightNudgeForward">Nudge +</button>
+      </div>
+      <div class="timer" id="rightTimer">0:00</div>
+      <audio id="rightAudio" src="track2.mp3" ></audio>
+    </div>
+  </div>
+
+  <div>
+    <h2>Crossfader (Smooth Curve)</h2>
+    <input type="range" id="crossfader" min="0" max="1" step="0.01" value="0" class="crossfader">
+  </div>
+  <button id="instructionToggle">Instructions: ON</button>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
